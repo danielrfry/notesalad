@@ -1,5 +1,6 @@
 #include <gtest/gtest.h>
 
+#include <cstddef>
 #include <cstring>
 #include <notesaladcore.h>
 #include <vector>
@@ -89,7 +90,7 @@ TEST(Encoding7BitTest, DecodesLEB128HandlingBufferUnderrun)
     bool result = decodeLEB128(decodedValue, &srcBuffer);
 
     EXPECT_EQ(result, false) << "Expected result to be false";
-    EXPECT_EQ(srcBuffer.getPosition(), 2) << "Expected reader position to be 2";
+    EXPECT_EQ(srcBuffer.getPosition(), std::size_t{2}) << "Expected reader position to be 2";
 }
 
 TEST(Encoding7BitTest, DecodesLEB128HandlingZeroLengthBuffer)
@@ -104,21 +105,21 @@ TEST(Encoding7BitTest, DecodesLEB128HandlingZeroLengthBuffer)
 
 TEST(Encoding7BitTest, Calculates7BitEncodedSize)
 {
-    EXPECT_EQ(get7BitEncodedSize(0), 0);
-    EXPECT_EQ(get7BitEncodedSize(1), 2);
-    EXPECT_EQ(get7BitEncodedSize(8), 10);
-    EXPECT_EQ(get7BitEncodedSize(512), 586);
+    EXPECT_EQ(get7BitEncodedSize(0), std::size_t{0});
+    EXPECT_EQ(get7BitEncodedSize(1), std::size_t{2});
+    EXPECT_EQ(get7BitEncodedSize(8), std::size_t{10});
+    EXPECT_EQ(get7BitEncodedSize(512), std::size_t{586});
 }
 
 TEST(Encoding7BitTest, Calculates7BitDecodedSize)
 {
-    EXPECT_EQ(get7BitDecodedSize(0), 0);
-    EXPECT_EQ(get7BitDecodedSize(1), 0);
-    EXPECT_EQ(get7BitDecodedSize(2), 1);
-    EXPECT_EQ(get7BitDecodedSize(9), 7);
-    EXPECT_EQ(get7BitDecodedSize(10), 8);
-    EXPECT_EQ(get7BitDecodedSize(585), 511);
-    EXPECT_EQ(get7BitDecodedSize(586), 512);
+    EXPECT_EQ(get7BitDecodedSize(0), std::size_t{0});
+    EXPECT_EQ(get7BitDecodedSize(1), std::size_t{0});
+    EXPECT_EQ(get7BitDecodedSize(2), std::size_t{1});
+    EXPECT_EQ(get7BitDecodedSize(9), std::size_t{7});
+    EXPECT_EQ(get7BitDecodedSize(10), std::size_t{8});
+    EXPECT_EQ(get7BitDecodedSize(585), std::size_t{511});
+    EXPECT_EQ(get7BitDecodedSize(586), std::size_t{512});
 }
 
 std::string hexDump(const uint8_t* input, size_t len)

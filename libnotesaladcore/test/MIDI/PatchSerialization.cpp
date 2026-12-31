@@ -1,4 +1,5 @@
 #include <array>
+#include <cstddef>
 #include <gtest/gtest.h>
 #include <notesaladcore.h>
 
@@ -11,7 +12,7 @@ TEST(SerializationTest, SerializesDefaultPatch)
     auto result = PatchSerialization::serialize(TEST_PARAMS_INFO, defaultPatch, &writer);
 
     EXPECT_EQ(result, true);
-    EXPECT_EQ(writer.getPosition(), 0);
+    EXPECT_EQ(writer.getPosition(), std::size_t{0});
 }
 
 TEST(SerializationTest, SerializesParamID0)
